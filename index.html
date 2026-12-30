@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b4fe4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>بناء</title>
+<meta name="claude:search" content="نموذج أولي لشبكة اجتماعية للمقاولين وأصحاب المشاريع: منشورات الورشات، إعجاب وتعليق ومتابعة، رسائل وإشعارات ومتابعة مشروع خاص. كل البيانات تجريبية.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* تخطيط: شريط أيقونات علوي (سفلي على الهاتف)، عمود أخبار واحد. أزرق نيلي على رمادي فاتح */
+:root{--bg:#f0f2f7;--card:#fff;--fg:#111827;--mut:#6b7280;--line:#e5e7eb;--main:#3b4fe4;--soft:#eceefd;--like:#e5484d;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1015;--card:#181b22;--fg:#eef0f4;--mut:#9aa1ad;--line:#2a2e38;--main:#8391ff;--soft:#242844;--like:#ff6b70;--on:#0e1015;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1015;--card:#181b22;--fg:#eef0f4;--mut:#9aa1ad;--line:#2a2e38;--main:#8391ff;--soft:#242844;--like:#ff6b70;--on:#0e1015;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 Tajawal,sans-serif;direction:rtl}
+h1,h2,h3{font-family:Cairo,sans-serif;margin:0;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:var(--soft);color:var(--main);border-radius:10px;padding:7px 14px;font-weight:700}
+.go,button.on{background:var(--main);color:var(--on)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--main)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.bar{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header h1{font-size:28px;font-weight:900;color:var(--main)}
+nav{display:flex;justify-content:space-around;flex:1;max-width:520px}
+nav button{position:relative;background:none;color:var(--mut);border-radius:8px;padding:8px 12px;display:grid;place-items:center}
+nav button.on{background:var(--soft);color:var(--main)}
+.badge{position:absolute;top:0;right:4px;background:var(--like);color:#fff;border-radius:20px;font-size:11px;min-width:18px;line-height:18px}
+select{width:auto;background:var(--soft);border:0;border-radius:20px;padding:5px 10px}
+.wrap{max-width:590px;margin:auto;padding-block:14px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 3px #0000001a}
+.row{display:flex;gap:8px;align-items:center}.row>input{flex:1;min-width:0}
+input,textarea{width:100%;background:var(--bg);border:1px solid transparent;border-radius:22px;padding:9px 15px}textarea{border-radius:14px;resize:vertical}
+.pf .av{width:96px;height:96px}.av{object-fit:cover;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3b4fe4,#a855f7);color:#fff;display:grid;place-items:center;font:700 18px Cairo;flex:none}
+.who{flex:1;min-width:0;line-height:1.4}.link{background:none;color:var(--fg);padding:0}
+.mut{color:var(--mut);font-size:13px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:12px}
+.stories button{background:none;color:var(--fg);padding:0;font-weight:400;font-size:12px;display:grid;justify-items:center;gap:4px;width:74px;flex:none}
+.stories .av{width:62px;height:62px;outline:3px solid var(--main);outline-offset:2px}
+.photo{display:block;width:calc(100% + 28px);max-width:none;margin-inline:-14px;aspect-ratio:16/10;object-fit:cover}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px;text-align:center}
+.steps span{border-top:4px solid var(--line);border-radius:3px;color:var(--mut)}.steps span.d{border-color:var(--main);color:var(--fg)}
+.acts{display:flex;border-block:1px solid var(--line);padding-block:4px}
+.acts button{flex:1;background:none;color:var(--mut);display:flex;justify-content:center;gap:6px}
+.acts button.on{color:var(--like)}.acts button.on svg{fill:currentColor}
+.cm{background:var(--bg);border-radius:16px;padding:6px 12px;align-self:flex-start}
+.file{cursor:pointer;color:var(--main);display:flex;gap:6px;align-items:center}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid var(--main)}
+.send{padding:8px;display:grid;place-items:center}
+@media(max-width:700px){nav{position:fixed;bottom:0;left:0;right:0;max-width:none;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}}
+details{border-bottom:1px solid var(--line);padding-block:8px}details:last-of-type{border:0}summary{cursor:pointer;font-weight:700}details form,details .col{display:flex;flex-direction:column;gap:8px;padding-top:8px}
+.opt{display:flex;justify-content:space-between;gap:8px;align-items:center}.opt input{width:20px;height:20px;accent-color:var(--main)}
+/* لمسات الدقة */
+body{-webkit-font-smoothing:antialiased;line-height:1.65}
+.card{border:1px solid var(--line);box-shadow:0 1px 2px #0000000d}
+button{transition:transform .1s,filter .15s}button:hover{filter:brightness(.96)}button:active{transform:scale(.95)}
+textarea{resize:none}
+header .send,.hb{width:40px;height:40px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--bg);color:var(--fg);flex:none}
+header h1{margin-inline-end:auto;letter-spacing:0}
+.acts button{font-weight:500;padding:8px 4px}
+.acts button.on svg{animation:pop .3s}@keyframes pop{50%{transform:scale(1.35)}}
+.cover{height:110px;margin:-14px -14px 0;border-radius:13px 13px 0 0;background:linear-gradient(120deg,#3b4fe4,#6d5ae6 55%,#a855f7)}
+.pf .av{margin-top:-58px;border:4px solid var(--card);align-self:center}
+.pf{text-align:center}.pf .file{justify-content:center}
+.stats{display:flex;border-block:1px solid var(--line);padding-block:8px}.stats div{flex:1;line-height:1.3}.stats b{display:block;font:700 18px Cairo}
+details{padding-block:0}summary{display:flex;align-items:center;gap:12px;padding-block:13px;list-style:none}summary::-webkit-details-marker{display:none}
+summary svg.i{color:var(--main)}summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;rotate:45deg}details[open] summary::after{rotate:225deg}
+details form,details .col{padding-bottom:12px;padding-top:0}
+#toast{position:fixed;left:50%;translate:-50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 18px;border-radius:30px;z-index:20;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* طبقة الجمال */
+body{font-size:15.500px;background:radial-gradient(1200px 500px at 50% -100px,var(--soft),transparent),var(--bg);background-attachment:fixed;min-height:100%}
+header{background:var(--card)}
+.logo{width:36px;height:36px;flex:none}header h1{font-size:25px}
+.card{border-radius:20px;padding:16px;border-color:color-mix(in srgb,var(--line) 60%,transparent);box-shadow:0 8px 24px -16px #1e293b55}
+main{gap:16px}.photo{width:100%;margin-inline:0;border-radius:16px;aspect-ratio:400/260}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:2px 0;min-width:0}
+.stories button{width:112px;height:176px;border-radius:18px;background-size:cover;background-position:center;padding:10px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;box-shadow:inset 0 -70px 45px -20px #000b;color:#fff}
+.stories .av{width:40px;height:40px;outline:3px solid #fff;outline-offset:0}
+.stories span{font-weight:700;font-size:13px;line-height:1.4;text-align:start}
+.cover{display:block;width:calc(100% + 32px);max-width:none;margin:-16px -16px 0;height:150px;object-fit:cover;border-radius:19px 19px 0 0}
+.go,button.on{background:linear-gradient(135deg,#3b4fe4,#7c4ddb);color:#fff}
+.acts{border-bottom:0;padding-bottom:0}.acts button{border-radius:12px}.acts button.on{background:color-mix(in srgb,var(--like) 12%,transparent);color:var(--like)}
+.prog{justify-content:space-between}.prog b{color:var(--main);font:700 15px Cairo}
+.steps span{border-top-width:6px;border-radius:6px}
+.cm{border-radius:4px 16px 16px 16px}
+@media(max-width:700px){nav{bottom:calc(10px + env(safe-area-inset-bottom,0px));left:12px;right:12px;border:1px solid var(--line);border-radius:24px;padding:7px;box-shadow:0 12px 30px -10px #0005;background:var(--card)}nav button{border-radius:16px}.wrap{padding-block:14px 110px}#toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
+nav button.on{background:var(--soft);color:var(--main)}
+@media(prefers-reduced-motion:no-preference){main>*{animation:in .35s ease-out}@keyframes in{from{translate:0 8px}}}
+</style>
+</head>
+<body>
+<header><div class="bar"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3b4fe4"/><path d="M7 25V13l9-6 9 6v12h-6v-7h-6v7z" fill="#fff"/></svg><h1>بناء</h1><nav id="nav"></nav><button data-a="search" class="send" aria-label="بحث" title="بحث"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button data-a="go" data-k="set" class="send" aria-label="الإعدادات" title="الإعدادات"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10.300 2h3.400l.5 2.600 1.700.7 2.200-1.500 2.400 2.400-1.500 2.200.7 1.700 2.600.5v3.400l-2.600.5-.7 1.700 1.500 2.200-2.400 2.400-2.200-1.500-1.700.7-.5 2.600h-3.400l-.5-2.600-1.700-.7-2.200 1.500-2.400-2.400 1.500-2.200-.7-1.700L1.700 13.700v-3.4l2.600-.5.700-1.700-1.500-2.200 2.400-2.4 2.200 1.500 1.700-.7z"/></svg></button><select id="role" aria-label="نوع الحساب"><option value="c">مقاول</option><option value="o">صاحب مشروع</option></select></div></header>
+<div id="toast" role="status" hidden></div>
+<div class="wrap"><input id="q" type="search" placeholder="ابحث في المنشورات والمقاولين" aria-label="بحث" hidden style="margin-bottom:12px;background:var(--card)"><main id="main"></main></div>
+<script>
+const ST=['الأساسات','الأعمدة','الأسقف','البناء','التشطيب'];
+const P={me:{n:'حسابك (مقاول)',c:'الجزائر',x:'أعمال كبرى وتشطيب'},a:{n:'مقاولة الأمل',c:'سطيف',x:'بناء فردي، خبرة 8 سنوات'},b:{n:'ورشة النور',c:'الجزائر العاصمة',x:'تشطيب وترميم'},o:{n:'صاحب مشروع',c:'البليدة',x:'يبني منزله'}};
+let S={view:'feed',prof:'a',chat:'a',role:'c',follow:[],seen:0,code:'',open:false,
+lang:'ar',theme:'auto',prefs:{},pics:{},sec:'',names:{},
+posts:[{id:1,by:'a',t:'انتهينا من صب سقف الطابق الأول. سنترك الخرسانة تتصلب مع الرش يومياً.',s:3,l:12,me:false,cm:[['b','عمل نظيف، كم استغرق التسليح؟']]},{id:2,by:'b',t:'قبل وبعد قريباً: بدأنا تلبيس واجهة في حيدرة.',s:4,l:7,me:false,cm:[]}],
+msgs:{a:[['a','السلام عليكم، كيف أساعدك في مشروعك؟']],b:[]},notes:[],proj:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem('bina')||'{}'))}catch(e){}
+const IC={feed:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',dir:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c3 .7 4 3 4 6"/>',proj:'<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3"/>',chat:'<path d="M21 12a8 8 0 0 1-12 7l-6 2 2-5a8 8 0 1 1 16-4z"/>',notes:'<path d="M6 16v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',like:'<path d="M12 21C5 16 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 3.500-2 7.500-9 12.500z"/>',cm:'<path d="M21 12a8 8 0 0 1-12 7l-6 2 2-5a8 8 0 1 1 16-4z"/>',send:'<path d="M3 12l18-9-7 18-3-7z"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 4 3-3 4 4"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+// رسوم توضيحية تقوم مقام صور الورشات
+const art=(sky1,sky2,wall,side,dusk)=>{const W=(x,y,f)=>`<rect x="${x}" y="${y}" width="22" height="24" rx="2" fill="${f}"/><path d="M${x+11} ${y}v24M${x} ${y+12}h22" stroke="#ffffff55"/>`;
+let win='',city='',scaf='';for(let r=0;r<3;r++)for(let c=0;c<4;c++)win+=W(98+c*34,112+r*38,dusk&&(r+c)%3===0?'#fcd34d':'#27425f');
+[[0,120,38],[34,96,30],[60,138,34],[282,108,40],[318,130,34],[352,92,48]].forEach(([x,y,w])=>city+=`<rect x="${x}" y="${y}" width="${w}" height="${230-y}" fill="#1e3a5f" opacity=".22"/>`);
+for(let x=236;x<=288;x+=26)scaf+=`<path d="M${x} 96v134" />`;for(let y=110;y<=224;y+=38)scaf+=`<path d="M232 ${y}h60M236 ${y}l26 38M262 ${y}l26 38"/>`;
+return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sky1}"/><stop offset="1" stop-color="${sky2}"/></linearGradient></defs><rect width="400" height="260" fill="url(#s)"/><circle cx="66" cy="54" r="34" fill="#fff" opacity=".25"/><circle cx="66" cy="54" r="21" fill="#fde68a"/><path d="M120 50a13 13 0 0 1 24-6 11 11 0 0 1 17 10h-41z" fill="#fff" opacity=".8"/>${city}<rect x="86" y="96" width="148" height="134" fill="${wall}"/><path d="M234 96l14 9v125h-14z" fill="${side}"/><g fill="${side}"><rect x="80" y="92" width="168" height="8"/><rect x="86" y="142" width="148" height="4"/><rect x="86" y="180" width="148" height="4"/></g>${win}<path d="M104 92V74M140 92V70M176 92V74M212 92V70" stroke="#7c4a2d" stroke-width="3"/><g stroke="#64748b" stroke-width="2.500" fill="none">${scaf}</g><g stroke="#f59e0b" stroke-width="4" fill="none"><path d="M322 230V34M336 230V34M322 60l14 20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14 20M180 34h200M180 44h200M186 44l14-10 14 10 14-10 14 10 14-10 14 10 14-10 14 10 14-10 14 10"/></g><path d="M208 44v30" stroke="#334155" stroke-width="2"/><rect x="194" y="74" width="28" height="12" rx="2" fill="#dc2626"/><rect x="336" y="40" width="26" height="18" rx="2" fill="#475569"/><rect y="228" width="400" height="32" fill="#a57850"/><path d="M0 228q40-20 76 0zM330 236q26-24 62 0z" fill="#d9a066"/><g fill="#b45309"><rect x="30" y="236" width="18" height="9"/><rect x="50" y="236" width="18" height="9"/><rect x="40" y="226" width="18" height="9"/></g></svg>`)};
+const ART={1:art('#3b82f6','#bae6fd','#e7d3b5','#c4a981'),2:art('#4c1d95','#fb923c','#d5dbea','#a9b3cc',1),a:art('#0ea5e9','#e0f2fe','#f1e3c6','#cdb68a'),b:art('#1e1b4b','#f472b6','#e2d6f3','#b9a6da',1),me:art('#0f766e','#a7f3d0','#e8e2d2','#bfb59b'),o:art('#f97316','#fef3c7','#f5ead7','#d1bd97')};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const self=()=>S.role==='c'?'me':'o';
+const save=()=>{try{localStorage.setItem('bina',JSON.stringify(S))}catch(e){}};
+const note=(t,k)=>{if(!k||S.prefs[k]!==false)S.notes.unshift(t)};
+// صور افتراضية مرسومة إلى أن يرفع صاحب الحساب صورته
+const face=(bg,hat)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/><path d="M16 100c0-24 15-34 34-34s34 10 34 34z" fill="#334155"/><circle cx="50" cy="45" r="19" fill="#e8b892"/>${hat?`<path d="M27 40a23 23 0 0 1 46 0z" fill="${hat}"/><rect x="23" y="37" width="54" height="6" rx="3" fill="${hat}"/>`:'<path d="M31 43a19 19 0 0 1 38 0c-8-10-30-10-38 0z" fill="#3f2a1d"/>'}</svg>`);
+const FACE={me:face('#c7d2fe','#f59e0b'),a:face('#bae6fd','#facc15'),b:face('#fde68a','#ef4444'),o:face('#bbf7d0','')};
+const av=k=>`<img class="av" src="${S.pics[k]||FACE[k]}" alt="">`;
+const picker=()=>`<label class="file">${ic('img')}<span>تغيير صورة الملف الشخصي</span><input type="file" id="av" accept="image/*"></label>`;
+const who=(k,sub)=>`<div class="row">${av(k)}<div class="who"><button class="link" data-a="prof" data-k="${k}">${P[k].n}</button><div class="mut">${sub||(k===self()&&S.prefs.city===false?'':P[k].c)}</div></div>${k!==self()?`<button data-a="follow" data-k="${k}" class="${S.follow.includes(k)?'on':''}">${S.follow.includes(k)?'متابَع':'متابعة'}</button>`:''}</div>`;
+const steps=n=>`<div class="steps">${ST.map((s,i)=>`<span class="${i<n?'d':''}">${s}</span>`).join('')}</div>`;
+const ago=p=>p.id===1?'منذ ساعتين':p.id===2?'أمس':(Date.now()-p.id<36e5?'الآن':'اليوم');
+const post=p=>{const img=p.img||ART[p.id];return `<article class="card">${who(p.by,ago(p))}<div dir="auto">${esc(p.t)}</div>${img?`<img class="photo" src="${img}" alt="صورة الورشة">`:''}${p.s?`<div class="row prog"><span class="mut">تقدم الأشغال</span><b dir="ltr">${p.s*20}%</b></div>`+steps(p.s):''}
+<div class="mut">${p.l} إعجاب، ${p.cm.length} تعليق</div>
+<div class="acts"><button data-a="like" data-k="${p.id}" class="${p.me?'on':''}">${ic('like')}إعجاب</button><button data-a="focus" data-k="${p.id}">${ic('cm')}تعليق</button><button data-a="msg" data-k="${p.by===self()?S.chat:p.by}">${ic('send')}مراسلة</button></div>
+${p.cm.map(c=>`<div class="cm"><b>${P[c[0]].n}</b><br>${esc(c[1])}</div>`).join('')}
+<form class="row" data-f="cm" data-k="${p.id}"><input id="c${p.id}" placeholder="اكتب تعليقاً" aria-label="تعليق" required><button class="send" aria-label="إرسال">${ic('send')}</button></form></article>`};
+const compose=()=>`<form class="card" data-f="post"><div class="row">${av('me')}<textarea id="pt" rows="1" placeholder="ماذا أنجزت في الورشة اليوم؟" required></textarea></div><div class="row" style="justify-content:space-between;flex-wrap:wrap"><label class="file">${ic('img')}<span id="fn">صورة</span><input type="file" id="pf" accept="image/*"></label><select id="ps" aria-label="مرحلة الإنجاز"><option value="0">المرحلة</option>${ST.map((s,i)=>`<option value="${i+1}">${s}</option>`).join('')}</select><button class="go">نشر</button></div></form>`;
+const stories=()=>`<div class="stories">${['a','b','me','o'].filter(k=>k!==self()).map(k=>`<button data-a="prof" data-k="${k}" style="background-image:url(&quot;${ART[k].replace(/'/g,'%27')}&quot;)">${av(k)}<span>${tr(P[k].n)}</span></button>`).join('')}</div>`;
+const T={'تغيير صورة الملف الشخصي':['Changer la photo de profil','Change profile photo'],'الإعدادات':['Paramètres','Settings'],'الحساب':['Compte','Account'],'الاسم':['Nom','Name'],'المدينة':['Ville','City'],'نبذة':['Bio','Bio'],'حفظ':['Enregistrer','Save'],'تم الحفظ':['Enregistré','Saved'],'كلمة السر':['Mot de passe','Password'],'كلمة السر الحالية':['Mot de passe actuel','Current password'],'كلمة السر الجديدة':['Nouveau mot de passe','New password'],'أعد كتابتها':['Confirmez','Confirm it'],'تغيير':['Modifier','Change'],'نموذج تجريبي: لا تكتب كلمة سرك الحقيقية.':['Démo : n’entrez pas votre vrai mot de passe.','Demo: do not type your real password.'],'اللغة':['Langue','Language'],'المظهر':['Apparence','Appearance'],'تلقائي':['Auto','Auto'],'فاتح':['Clair','Light'],'داكن':['Sombre','Dark'],'الإشعارات':['Notifications','Notifications'],'الإعجابات':['J’aime','Likes'],'التعليقات':['Commentaires','Comments'],'الرسائل':['Messages','Messages'],'الخصوصية':['Confidentialité','Privacy'],'السماح بمراسلتي':['Autoriser les messages','Allow messages to me'],'إظهار مدينتي':['Afficher ma ville','Show my city'],'تسجيل الخروج':['Se déconnecter','Log out'],'يعمل بعد ربط الحسابات.':['Actif après la liaison des comptes.','Works once accounts are connected.'],'إعجاب':['J’aime','Like'],'تعليق':['Commenter','Comment'],'مراسلة':['Message','Message'],'متابعة':['Suivre','Follow'],'متابَع':['Suivi','Following'],'نشر':['Publier','Post'],'صورة':['Photo','Photo'],'المرحلة':['Étape','Stage'],'الأساسات':['Fondations','Foundations'],'الأعمدة':['Poteaux','Columns'],'الأسقف':['Dalles','Slabs'],'البناء':['Maçonnerie','Masonry'],'التشطيب':['Finitions','Finishing'],'ماذا أنجزت في الورشة اليوم؟':['Qu’avez-vous fait sur le chantier ?','What did you get done on site today?'],'اكتب تعليقاً':['Écrire un commentaire','Write a comment'],'مقاول':['Entrepreneur','Contractor'],'صاحب مشروع':['Maître d’ouvrage','Project owner']};
+Object.assign(T,{"بناء": ["Bina", "Bina"], "الأخبار": ["Accueil", "Home"], "المقاولون": ["Entrepreneurs", "Contractors"], "مشروعي": ["Mon projet", "My project"], "ملفي": ["Mon profil", "My profile"], "نوع الحساب": ["Type de compte", "Account type"], "مرحلة الإنجاز": ["Étape du chantier", "Construction stage"], "إرسال": ["Envoyer", "Send"], "صورة الورشة": ["Photo du chantier", "Site photo"], "حسابك (مقاول)": ["Votre compte (entrepreneur)", "Your account (contractor)"], "الجزائر": ["Alger", "Algiers"], "أعمال كبرى وتشطيب": ["Gros œuvre et finitions", "Structural work and finishing"], "مقاولة الأمل": ["Entreprise Al Amal", "Al Amal Contracting"], "سطيف": ["Sétif", "Setif"], "بناء فردي، خبرة 8 سنوات": ["Maisons individuelles, 8 ans d’expérience", "Private homes, 8 years of experience"], "ورشة النور": ["Atelier Ennour", "Ennour Workshop"], "الجزائر العاصمة": ["Alger-Centre", "Central Algiers"], "تشطيب وترميم": ["Finitions et rénovation", "Finishing and renovation"], "صاحب مشروع": ["Maître d’ouvrage", "Project owner"], "البليدة": ["Blida", "Blida"], "يبني منزله": ["Construit sa maison", "Building his house"], "انتهينا من صب سقف الطابق الأول. سنترك الخرسانة تتصلب مع الرش يومياً.": ["Dalle du premier étage coulée. Nous laissons le béton durcir en l’arrosant chaque jour.", "First floor slab poured. We will let the concrete cure, watering it daily."], "قبل وبعد قريباً: بدأنا تلبيس واجهة في حيدرة.": ["Avant / après bientôt : nous avons commencé le revêtement d’une façade à Hydra.", "Before and after soon: we started cladding a facade in Hydra."], "عمل نظيف، كم استغرق التسليح؟": ["Travail propre. Combien de temps pour le ferraillage ?", "Clean work. How long did the rebar take?"], "السلام عليكم، كيف أساعدك في مشروعك؟": ["Bonjour, comment puis-je vous aider pour votre projet ?", "Hello, how can I help with your project?"], "لا منشورات بعد.": ["Aucune publication.", "No posts yet."], "ابدأ المحادثة.": ["Commencez la conversation.", "Start the conversation."], "رسالتك": ["Votre message", "Your message"], "كود المتابعة، أعطه للزبون وحده": ["Code de suivi, à donner au client seulement", "Tracking code, give it to the client only"], "إنهاء المرحلة التالية": ["Terminer l’étape suivante", "Complete the next stage"], "مشروع جديد (خاص)": ["Nouveau projet (privé)", "New project (private)"], "اسم المشروع ومكانه": ["Nom et lieu du projet", "Project name and place"], "إنشاء الكود": ["Créer le code", "Create code"], "لا يظهر هذا المشروع في صفحة الأخبار.": ["Ce projet n’apparaît pas dans le fil.", "This project does not appear in the feed."], "تابع مشروعك": ["Suivez votre projet", "Track your project"], "الكود": ["Code", "Code"], "الكود غير صحيح": ["Code incorrect", "Wrong code"], "فتح": ["Ouvrir", "Open"], "للتجربة: أنشئ مشروعاً بحساب المقاول ثم أدخل كوده هنا.": ["Pour essayer : créez un projet avec le compte entrepreneur, puis saisissez son code ici.", "To try it: create a project as the contractor, then enter its code here."], "لا إشعارات بعد.": ["Aucune notification.", "No notifications yet."], "تعليق جديد على منشور": ["Nouveau commentaire sur une publication", "New comment on a post"], "نُشر منشورك": ["Votre publication est en ligne", "Your post is up"], "تم اختيار الصورة": ["Photo choisie", "Photo selected"]});
+Object.assign(T,{"بحث": ["Rechercher", "Search"], "ابحث في المنشورات والمقاولين": ["Rechercher publications et entrepreneurs", "Search posts and contractors"], "منذ ساعتين": ["Il y a 2 h", "2 h ago"], "أمس": ["Hier", "Yesterday"], "الآن": ["À l’instant", "Just now"], "اليوم": ["Aujourd’hui", "Today"], "منشورات": ["Publications", "Posts"], "إعجابات": ["J’aime", "Likes"], "تعليقات": ["Commentaires", "Comments"]});
+Object.assign(T,{'تقدم الأشغال':['Avancement','Progress']});
+const PRE={'تتابع الآن ':['Vous suivez ','You now follow '],'اكتملت مرحلة ':['Étape terminée : ','Stage completed: '],'رسالة جديدة من ':['Nouveau message de ','New message from ']};
+const tr=x=>{if(S.lang==='ar')return x;const i=S.lang==='fr'?0:1,k=x.trim();if(T[k])return x.replace(k,T[k][i]);
+if(k.endsWith(':')&&T[k.slice(0,-1)])return T[k.slice(0,-1)][i]+':';
+for(const p in PRE)if(x.startsWith(p)){const r=x.slice(p.length);return PRE[p][i]+(T[r]?T[r][i]:r)}const m=k.match(/^(\d+) إعجاب، (\d+) تعليق$/);return m?`${m[1]} ${['J’aime','likes'][i]}, ${m[2]} ${['commentaires','comments'][i]}`:x};
+const hostTheme=document.documentElement.getAttribute('data-theme');
+function localize(){const r=document.documentElement;document.body.style.direction=S.lang==='ar'?'rtl':'ltr';
+const th=S.theme==='auto'?hostTheme:S.theme;th?r.setAttribute('data-theme',th):r.removeAttribute('data-theme');
+const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style'))continue;if(n.ar===undefined)n.ar=n.nodeValue;const v=tr(n.ar);if(v!==n.nodeValue)n.nodeValue=v}
+for(const a of ['placeholder','aria-label','title','alt'])document.querySelectorAll('['+a+']').forEach(el=>{el.ar??={};el.ar[a]??=el.getAttribute(a);el.setAttribute(a,tr(el.ar[a]))});
+r.lang=S.lang}
+const chk=(k,t)=>`<label class="opt"><span>${t}</span><input type="checkbox" data-pref="${k}" ${S.prefs[k]!==false?'checked':''}></label>`;
+const pick=(k,v,t)=>`<button type="button" data-a="pref" data-k="${k}:${v}" class="${S[k]===v?'on':''}">${t}</button>`;
+const SI={acc:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',pw:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',lang:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',th:'<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>',nt:'<path d="M6 16v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',pv:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',out:'<path d="M14 4H5v16h9M10 12h11M18 8l4 4-4 4"/>'};
+const sec=(id,t,body)=>`<details data-sec="${id}" ${S.sec===id?'open':''}><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${SI[id]}</svg><span>${t}</span></summary>${body}</details>`;
+const settings=()=>{const p=P[self()];return `<div class="card"><h2>الإعدادات</h2>
+${sec('acc','الحساب',`<div class="row">${av(self())}${picker()}</div><form data-f="acc"><label>الاسم<input id="an" value="${esc(p.n)}" required></label><label>المدينة<input id="ac" value="${esc(p.c)}"></label><label>نبذة<input id="ax" value="${esc(p.x)}"></label><button class="go">حفظ</button></form>`)}
+${sec('pw','كلمة السر',`<form data-f="pw"><div class="mut">نموذج تجريبي: لا تكتب كلمة سرك الحقيقية.</div><input type="password" id="p0" placeholder="كلمة السر الحالية" required><input type="password" id="p1" placeholder="كلمة السر الجديدة" minlength="8" required><input type="password" id="p2" placeholder="أعد كتابتها" required><button class="go">تغيير</button><div class="mut" id="pm"></div></form>`)}
+${sec('lang','اللغة',`<div class="col"><div class="row">${pick('lang','ar','العربية')}${pick('lang','fr','Français')}${pick('lang','en','English')}</div></div>`)}
+${sec('th','المظهر',`<div class="col"><div class="row">${pick('theme','auto','تلقائي')}${pick('theme','light','فاتح')}${pick('theme','dark','داكن')}</div></div>`)}
+${sec('nt','الإشعارات',`<div class="col">${chk('nl','الإعجابات')}${chk('nc','التعليقات')}${chk('nm','الرسائل')}</div>`)}
+${sec('pv','الخصوصية',`<div class="col">${chk('allow','السماح بمراسلتي')}${chk('city','إظهار مدينتي')}</div>`)}
+${sec('out','تسجيل الخروج',`<div class="mut">يعمل بعد ربط الحسابات.</div>`)}</div>`};
+const V={set:settings,
+feed:()=>stories()+(S.role==='c'?compose():'')+S.posts.map(post).join(''),
+dir:()=>['a','b','me'].filter(k=>k!==self()).map(k=>`<div class="card">${who(k)}<div>${P[k].x}</div></div>`).join(''),
+prof:()=>{const k=S.prof,l=S.posts.filter(p=>p.by===k),me=k===self(),f=S.follow.includes(k);return `<div class="card pf"><img class="cover" src="${ART[k]}" alt="">${av(k)}<div><h2>${P[k].n}</h2><div class="mut">${me&&S.prefs.city===false?'':P[k].c}</div></div><div>${P[k].x}</div><div class="stats"><div><b>${l.length}</b><span class="mut">منشورات</span></div><div><b>${l.reduce((a,p)=>a+p.l,0)}</b><span class="mut">إعجابات</span></div><div><b>${l.reduce((a,p)=>a+p.cm.length,0)}</b><span class="mut">تعليقات</span></div></div>${me?picker():`<div class="row"><button style="flex:1" data-a="follow" data-k="${k}" class="${f?'on':''}">${f?'متابَع':'متابعة'}</button><button style="flex:1" class="go" data-a="msg" data-k="${k}">مراسلة</button></div>`}</div>`+(l.map(post).join('')||'<div class="card mut">لا منشورات بعد.</div>')},
+chat:()=>{const k=S.role==='c'?'o':S.chat,key=S.role==='c'?S.chat:k;const l=S.msgs[key]||[];return `<div class="card">${S.role==='o'?`<div class="row">${['a','b','me'].map(x=>`<button data-a="msg" data-k="${x}" class="${x===key?'on':''}">${P[x].n}</button>`).join('')}</div>`:`<h3>صاحب مشروع</h3>`}${l.map(m=>`<div><b>${P[m[0]].n}:</b> ${esc(m[1])}</div>`).join('')||'<div class="mut">ابدأ المحادثة.</div>'}<form class="row" data-f="dm" data-k="${S.role==='c'?'me':key}"><input id="dm" placeholder="رسالتك" required><button class="go">إرسال</button></form></div>`},
+proj:()=>{const j=S.proj;if(S.role==='c')return (j?`<div class="card"><h2>${esc(j.n)}</h2><div class="mut">كود المتابعة، أعطه للزبون وحده</div><h2 dir="ltr">${j.code}</h2>${steps(j.s)}<button class="go" data-a="adv">إنهاء المرحلة التالية</button></div>`:'')+`<form class="card" data-f="new"><h3>مشروع جديد (خاص)</h3><input id="pn" placeholder="اسم المشروع ومكانه" required><button class="go">إنشاء الكود</button></form>`;
+return j&&S.open?`<div class="card"><h2>${esc(j.n)}</h2>${steps(j.s)}<div class="mut">لا يظهر هذا المشروع في صفحة الأخبار.</div></div>`:`<form class="card" data-f="code"><h3>تابع مشروعك</h3><input id="cd" dir="ltr" placeholder="الكود" required><button class="go">فتح</button><div class="mut">للتجربة: أنشئ مشروعاً بحساب المقاول ثم أدخل كوده هنا.</div></form>`},
+notes:()=>`<div class="card">${S.notes.map(n=>`<div>${esc(n)}</div>`).join('')||'<div class="mut">لا إشعارات بعد.</div>'}</div>`};
+function filter(){const v=$('#q').value.trim().toLowerCase();document.querySelectorAll('#main>article,#main>.card:not(.pf)').forEach(el=>{el.hidden=!!v&&!el.textContent.toLowerCase().includes(v)})}
+document.addEventListener('input',e=>{if(e.target.id==='q')filter()});
+let tt;const toast=m=>{const t=$('#toast');t.textContent=tr(m);t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2000)};
+function draw(){const u=S.notes.length-S.seen;$('#role').value=S.role;
+$('#nav').innerHTML=[['feed','الأخبار'],['dir','المقاولون'],['proj','مشروعي'],['chat','الرسائل'],['notes','الإشعارات'],['me','ملفي']].map(([v,t])=>`<button data-a="${v==='me'?'prof':'go'}" data-k="${v==='me'?self():v}" title="${t}" aria-label="${t}" class="${(v==='me'?S.view==='prof'&&S.prof===self():S.view===v)?'on':''}">${ic(v)}${v==='notes'&&u>0?`<span class="badge">${u}</span>`:''}</button>`).join('');
+$('#main').innerHTML=V[S.view]();filter();localize();save()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k}=b.dataset;
+if(a==='search'){const q=$('#q');q.hidden=!q.hidden;if(q.hidden){q.value=''}else{S.view='feed';draw();q.focus();return}}
+if(a==='pref'){const[x,v]=k.split(':');S[x]=v}
+if(a==='focus'){$('#c'+k).focus();return}
+if(a==='go'){S.view=k;if(k==='notes')S.seen=S.notes.length}
+if(a==='prof'){S.view='prof';S.prof=k}
+if(a==='msg'){S.view='chat';if(S.role==='o')S.chat=k}
+if(a==='follow'){const i=S.follow.indexOf(k);i<0?(S.follow.push(k),note('تتابع الآن '+P[k].n)):S.follow.splice(i,1)}
+if(a==='like'){const p=S.posts.find(p=>p.id==k);p.me=!p.me;p.l+=p.me?1:-1}
+if(a==='adv'&&S.proj.s<5){note('اكتملت مرحلة '+ST[S.proj.s]);S.proj.s++}
+draw()});
+$('#role').onchange=e=>{S.role=e.target.value;S.view='feed';S.chat=S.role==='c'?'me':'a';draw()};
+document.addEventListener('change',e=>{if(e.target.id==='pf'&&e.target.files[0])$('#fn').textContent=tr('تم اختيار الصورة')});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset?.sec){if(d.open)S.sec=d.dataset.sec;else if(S.sec===d.dataset.sec)S.sec='';save()}},true);
+document.addEventListener('change',e=>{const k=e.target.dataset.pref;if(k){S.prefs[k]=e.target.checked;save()}});
+document.addEventListener('change',e=>{if(e.target.id!=='av'||!e.target.files[0])return;const u=URL.createObjectURL(e.target.files[0]),im=new Image();
+im.onload=()=>{const c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=240;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,240,240);S.pics[self()]=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(u);draw()};im.src=u});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,{f:t,k}=f.dataset;
+if(t==='acc'){const d={n:$('#an').value,c:$('#ac').value,x:$('#ax').value};Object.assign(P[self()],d);S.names[self()]=d;draw();toast('تم الحفظ');return}
+if(t==='pw'){const ok=$('#p1').value===$('#p2').value;f.reset();$('#pm').textContent=ok?(S.lang==='ar'?'في النموذج لا تتغير كلمة السر فعلياً.':S.lang==='fr'?'Démo : rien n’est modifié.':'Demo: nothing was changed.'):(S.lang==='ar'?'الكلمتان غير متطابقتين.':S.lang==='fr'?'Les deux mots de passe diffèrent.':'The two passwords differ.');return}
+if(t==='cm'){S.posts.find(p=>p.id==k).cm.push([self(),$('#c'+k).value]);note('تعليق جديد على منشور','nc')}
+if(t==='dm'){(S.msgs[k]=S.msgs[k]||[]).push([self(),$('#dm').value]);note('رسالة جديدة من '+P[self()].n,'nm')}
+if(t==='new'){S.proj={n:$('#pn').value,code:Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join(''),s:0};S.open=false}
+if(t==='code'){if(S.proj&&$('#cd').value.trim().toUpperCase()===S.proj.code)S.open=true;else{$('#cd').value='';$('#cd').placeholder=tr('الكود غير صحيح');return}}
+if(t==='post'){const add=img=>{S.posts.unshift({id:Date.now(),by:'me',t:$('#pt').value,s:+$('#ps').value,l:0,me:false,cm:[],img});note('نُشر منشورك');draw();toast('نُشر منشورك')};const x=$('#pf').files[0];if(x){const r=new FileReader();r.onload=()=>add(r.result);r.readAsDataURL(x)}else add();return}
+draw()});
+draw();
+</script>
+
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
